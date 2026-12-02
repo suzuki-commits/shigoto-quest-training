@@ -1,0 +1,763 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta name="robots" content="noindex,nofollow">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f6ee">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-hRw0iWaM4RIk+CBu9CseH/3uKRzuV2Zr9C+ZYb6TPCo='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; font-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'">
+  <title>しごとクエスト｜引き継ぎメモを教材にしよう</title>
+  <link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACQAAAAkCAYAAADhAJiYAAABYElEQVR42mNgGAWjgDLASGsLTML8/uOSO7NqE4b9TAPlGFzyjPRwzEp9CQz58IsvsIYU00A4Bl0cWT0TraMJOSSIcRQTrRxzen49yY6iqoOwOYZYR1HdQbhChhxHMVHTMbvjORk+HOjCUIPPUeh8Jmo6hoGBgUFA15mB4e1ZohyFLeszUd0xUEBqSFEUQgQdc3kvQUch5y6KCkZiHcPAwMBw/fpHhuPTq1H0wxwJCyH0+oyZlo6BAd6vZxk4FKwZPhzoYnBd+B1v5cpIa8doavLD2YQcQ3SU0csxRDmIno4h6CB6OwZvGqLUMcgOIdYxOB1ETccQ6xCcUTaQjiGYhlwXfqerY4jKZaYlW+jmGKxpCBZlsDrHNLGRATkKaekYokIIuYamtWMwHISrHwVzVN4pNpo6BiPK8DVF0aOPnDKGIgcRC6jpGAYGBgYWci02CfP7T23HYC2hyQmlUUBPAADq7ijIwor0TQAAAABJRU5ErkJggg==">
+  <style>:root {
+  --ink:#223e37; --pine:#204f44; --mid:#56695d; --muted:#627064;
+  --line:#cdd1bf; --soft-line:#dde0d2; --paper:#fffdf5; --bg:#f7f6ee;
+  --gold:#f4c56e; --mint:#dcebdc; --rust:#854629; --mono:ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  color-scheme:light; font-family:"Hiragino Kaku Gothic ProN","Yu Gothic","YuGothic","Meiryo","Noto Sans CJK JP",system-ui,sans-serif;
+  color:var(--ink); background:var(--bg); overflow-wrap:anywhere; line-break:strict;
+  -webkit-text-size-adjust:100%;
+}
+* { box-sizing:border-box }
+body { margin:0; font-size:15px; line-height:1.7; }
+button, input { font:inherit; color:inherit }
+button { cursor:pointer; -webkit-tap-highlight-color:transparent; touch-action:manipulation }
+button:disabled { cursor:default }
+button, a, summary, label { -webkit-tap-highlight-color:transparent }
+button:focus-visible,a:focus-visible,summary:focus-visible,.choice:has(input:focus-visible),[tabindex="-1"]:focus-visible:not(main) { outline:3px solid #246d91; outline-offset:4px }
+main:focus { outline:0 }
+h1,h2,h3,p,ol,ul,dl,dd,figure,fieldset { margin:0 }
+fieldset { border:0; padding:0; min-width:0 }
+button { border:0; background:none; }
+.sr,.glyph-bank { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; border:0; }
+.skip { position:fixed; left:16px; top:-100px; z-index:10; padding:8px 16px; border-radius:6px; color:white; background:var(--pine) }
+.skip:focus { top:8px }
+.wrap { width:min(1120px,calc(100% - 80px)); margin-inline:auto; }
+.ic { width:20px; height:20px; flex:none; stroke:currentColor; fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; display:inline-block; vertical-align:middle; }
+.site-header { border-bottom:1px solid #cfd4c5; background:#fcfbf4; }
+.header-row,.header-tools,.brand,.guide-button,.offline,.mini-label,.hero-meta,.hero-meta span,.btn,.section-title,.foot-note,.footer,.score-chip,.crumb,.run-status,.question-tags,.ref-label,.ref-kicker,.small-label,.screen-title,.mock-state,.review-sum,.dialog-head,.guide-note,.subhead,.studio-caption,.outcome-title,.score-meta,.summary-actions,.stage-award,.run-tools { display:flex; align-items:center; }
+.header-row { min-height:75px; justify-content:space-between; gap:16px; }
+.brand { gap:12px; padding:0; font-size:22px; letter-spacing:.035em; font-weight:800; line-height:1.1; }
+.brand svg { width:38px; height:38px; flex:none }
+.header-tools { gap:24px }
+.offline { gap:7px; font-size:12px; font-weight:600; color:var(--mid) }
+.status-dot { width:7px; height:7px; border-radius:2px; background:#609276 }
+.guide-button { gap:8px; border:1px solid #b7c2b1; border-radius:8px; background:#fffdf6; min-height:38px; padding:6px 13px; color:var(--pine); font-size:13px; font-weight:700; }
+.guide-button .ic { width:17px; height:17px; }
+.guide-button:hover,.secondary:hover,.icon-button:hover,.guide-button:active { background:#eaf0e2; }
+.hero { margin-top:34px; overflow:hidden; display:grid; grid-template-columns:1.06fr 1fr; border:1px solid #abb9a6; border-radius:17px; background:var(--paper); box-shadow:0 4px 0 #dce0d1; }
+.hero-copy { padding:40px 38px 37px 43px; align-self:center; }
+.mini-label,.small-label,.ref-kicker { gap:7px; font-size:12px; font-weight:760; letter-spacing:.07em; color:var(--pine); }
+.mission-label { display:inline-flex; padding:4px 10px; background:#e7eedf; border:1px solid #c6d8bf; border-radius:5px; gap:6px; }
+.mission-label .ic { width:15px; height:15px }
+.hero h1 { margin:15px 0 13px; font-size:clamp(37px,4.3vw,61px); line-height:1.25; font-weight:800; letter-spacing:-.055em; }
+.highlighter { background:linear-gradient(transparent 74%,#f9d99b 74%,#f9d99b 94%,transparent 94%); padding-right:.035em; }
+.hero-copy>p { color:#455b4f; font-size:15px; line-height:1.85; max-width:39em; }
+.hero-meta { column-gap:17px; row-gap:3px; flex-wrap:wrap; margin:18px 0 19px; font-size:13px; color:#526355; font-weight:650; }
+.hero-meta span { gap:6px; }
+.hero-meta .ic { width:16px; height:16px; }
+.btn { justify-content:center; gap:10px; font-size:15px; font-weight:740; line-height:1.5; min-height:48px; border:1px solid transparent; border-radius:8px; padding:11px 21px; text-decoration:none; transition:background .15s,transform .15s; }
+.btn .ic { width:18px; height:18px }
+.primary { color:#fffdf4; background:#265a49; border-color:#214e40; box-shadow:0 3px 0 #173e32; }
+.primary:hover:not(:disabled) { background:#1c4d3f; transform:translateY(-1px); }
+.primary:active:not(:disabled) { transform:translateY(2px); box-shadow:0 1px 0 #173e32; }
+.primary:disabled { color:#59675b; background:#dfe4d8; border-color:#d0d7c9; box-shadow:none; }
+.secondary { border:1px solid #aebdaa; color:var(--pine); background:#fffdf4; }
+.home-actions { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+.hero .primary { min-width:218px; justify-content:space-between; }
+.studio { margin:0; position:relative; display:grid; place-items:center; isolation:isolate; min-height:340px; border-left:1px dashed #b8c7b0;
+  background-color:#e9efdf; background-image:radial-gradient(ellipse at center,transparent 44%,#e9efdf 90%),linear-gradient(#9eb99c31 1px,transparent 1px),linear-gradient(90deg,#9eb99c31 1px,transparent 1px); background-size:auto,20px 20px,20px 20px;
+}
+.studio:before,.studio:after { content:""; position:absolute; width:14px; height:14px; opacity:.45; background:linear-gradient(#5e826b,#5e826b) center / 1px 100% no-repeat,linear-gradient(#5e826b,#5e826b) center / 100% 1px no-repeat; }
+.studio:before { top:19px; left:19px; } .studio:after { top:19px; right:19px; }
+.studio-art { display:block; width:min(83%,424px); height:auto; margin:12px 0 26px; image-rendering:pixelated; }
+.studio-caption { position:absolute; right:16px; bottom:14px; padding:3px 9px; border:1px solid #c6d1ba; background:#f9faefed; color:#4c6656; border-radius:4px; gap:5px; font-size:11px; font-weight:700; letter-spacing:.03em; }
+.studio-caption .ic { width:14px; height:14px }
+.map { margin:30px 0 0; }
+.section-head { display:flex; justify-content:space-between; align-items:center; gap:15px; margin:0 1px 15px; }
+.section-title { gap:10px; font-size:22px; font-weight:800; letter-spacing:.01em; }
+.section-title .ic { color:#47715b; width:23px; height:23px }
+.small-caption { font-size:12px; font-weight:650; color:var(--muted) }
+.map-list { position:relative; list-style:none; padding:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:22px; }
+.map-list:before { content:""; position:absolute; top:50%; width:100%; border-top:2px dashed #9fae98; }
+.map-stop { position:relative; display:flex; align-items:center; gap:15px; padding:19px 16px; min-height:107px; background:#fffdf5; border:1px solid #c4ccba; border-radius:11px; }
+.token { width:60px; height:60px; border-radius:13px; display:grid; place-items:center; flex:none; border:1px solid var(--token-border,#dec28b); background:var(--token-bg,#f6e5b9); }
+.token img { width:39px; height:39px; object-fit:contain; image-rendering:pixelated; }
+.s1 { --token-bg:#f8e7bc; --token-border:#e2cc9a; }
+.s2 { --token-bg:#dcebdc; --token-border:#c0d5bd; }
+.s3 { --token-bg:#f6e1cf; --token-border:#dfc6ac; }
+.stage-num { color:#566b5c; font:700 11px/1.35 var(--mono); letter-spacing:.12em; }
+.map-stop h3 { font-size:18px; line-height:1.5; margin:2px 0 3px; letter-spacing:.005em; }
+.map-stop p { color:#5b695e; font-size:12px; line-height:1.55; }
+.earned { position:absolute; right:8px; top:8px; color:#32684d; }
+.earned .ic { width:15px; height:15px; }
+.foot-note { gap:7px; margin:13px 2px 0; color:#5b695d; font-size:12px; }
+.foot-note .ic { width:16px; height:16px; color:#947341; fill:#f5d188; }
+.footer { gap:8px; align-items:flex-start; border-top:1px solid #ccd2c2; margin-top:31px; margin-bottom:20px; padding-top:14px; font-size:12px; color:#647166; }
+.footer .ic { width:15px; height:15px; margin-top:3px; }
+.run-tools { justify-content:space-between; gap:12px; margin-top:21px; flex-wrap:wrap; }
+.crumb { min-height:40px; gap:5px; color:#4f6758; font-size:13px; font-weight:700; padding:3px 1px; }
+.crumb:hover { color:#193e32; text-decoration:underline; }
+.crumb .ic { width:16px; height:16px }
+.score-chip { gap:7px; padding:5px 13px; min-height:33px; background:#f7e9c7; border:1px solid #dfcd9c; border-radius:20px; color:#594e2d; font-size:12px; font-weight:700; white-space:nowrap; }
+.score-chip .ic { width:15px; height:15px; fill:#e9b851; stroke:#806431; }
+.score-chip b { font:800 18px/1 var(--mono); color:#463f2e; }
+.run-status { justify-content:space-between; gap:15px; margin:9px 0 16px; }
+.step-track { display:flex; gap:8px; align-items:center; list-style:none; padding:0; flex:1; }
+.track-step { display:flex; gap:6px; align-items:center; font-size:12px; font-weight:650; color:#677366; }
+.track-step:not(:last-child):after { content:""; height:1px; width:clamp(10px,2.8vw,40px); background:#b9c5b4; margin-left:3px; }
+.track-step b { width:25px; height:25px; border-radius:7px; border:1px solid #bdc9b7; background:#fcfbf3; display:grid; place-items:center; font:700 12px/1 var(--mono); }
+.track-step.current { color:#24533e; font-weight:800; }
+.track-step.current b { background:#33634c; color:white; border-color:#33634c; }
+.track-step.past b { color:#3b664c; background:#e0e9d6; }
+.track-step .ic { width:14px; height:14px; }
+.question-index { flex:none; color:#5e6d60; font-size:13px; font-weight:700; }
+.play-panel { display:grid; grid-template-columns:minmax(0,1.65fr) minmax(275px,.92fr); grid-template-areas:"head ref" "answer ref"; align-items:start; column-gap:30px; row-gap:16px; border:1px solid #bcc8b7; box-shadow:0 3px 0 #dce1d3; border-radius:15px; padding:27px 29px 28px; background:var(--paper); }
+.question-head { grid-area:head; min-width:0; }
+.question-tags { flex-wrap:wrap; gap:9px; }
+.type-tag { padding:2px 8px; border:1px solid #c9d5c0; border-radius:4px; background:#eaf0e1; color:#3d5c44; font-weight:760; font-size:11px; letter-spacing:.04em; }
+.question-head h1 { font-size:clamp(22px,2.55vw,34px); margin:9px 0 8px; letter-spacing:-.035em; line-height:1.45; }
+.question-head>p { font-size:15px; line-height:1.8; color:#405648; }
+.answer-area { grid-area:answer; }
+.reference { grid-area:ref; padding:15px; border-radius:11px; border:1px solid #d0d9c6; background-color:#eaf0e3; background-image:radial-gradient(#829a732e .85px, transparent .95px); background-size:8px 8px; }
+.ref-label { gap:6px; font-size:12px; font-weight:750; color:#546a54; margin:0 0 11px 1px; }
+.ref-label .ic { width:16px; height:16px; }
+.ref-paper { position:relative; padding:18px 17px 18px; border:1px solid #c5c8b3; border-radius:5px 11px 5px 5px; background:#fffdf2; box-shadow:2px 3px 0 #d6dbcb; }
+.ref-paper:after { content:""; position:absolute; top:-1px; right:-1px; width:13px; height:13px; border-bottom:1px solid #c5c8b3; border-left:1px solid #c5c8b3; background:linear-gradient(45deg,#e9ebd9 50%,#eaf0e3 51%); }
+.ref-kicker { color:#637159; font-size:11px; }
+.ref-paper h2 { margin:4px 0 11px; line-height:1.45; font-size:19px; letter-spacing:-.02em; }
+.ref-paper p,.ref-paper dd { color:#405342; font-size:13px; line-height:1.8; }
+.paper-block { margin-top:10px; padding-top:9px; border-top:1px dashed #c8cdba; }
+.paper-block dt,.ref-paper h3 { font-weight:750; font-size:13px; color:#314e39; }
+.paper-note { margin-top:10px; color:#535f4d; font-size:12px; }
+.version-switch { display:flex; gap:4px; padding:3px; border:1px solid #c7cfbc; background:#edf0e3; border-radius:7px; margin-bottom:8px; }
+.version-switch button { flex:1; padding:6px 2px; min-height:36px; color:#5b6a57; font-size:12px; font-weight:650; border:1px solid transparent; border-radius:4px; }
+.version-switch button[aria-pressed="true"] { border-color:#bbc8ae; background:#fffef5; color:#2b513b; box-shadow:0 1px 1px #9baa9329; }
+.ref-table,.sim-table { margin-top:6px; }
+.ref-table .row,.sim-table .row { display:flex; justify-content:space-between; gap:8px; align-items:baseline; padding:6px 0; border-bottom:1px solid #e0e3d5; }
+.ref-table .row:last-child,.sim-table .row:last-child { border-bottom:0 }
+.ref-table dt,.sim-table dt { font-size:13px; font-weight:650; }
+.ref-table dd,.sim-table dd { text-align:right; font-size:13px; }
+.choice-list { display:grid; gap:8px; }
+.choice { position:relative; display:flex; align-items:center; gap:11px; width:100%; min-height:53px; padding:9px 12px; background:#fffefa; border:1px solid #c7cebf; border-radius:8px; cursor:pointer; line-height:1.6; }
+.choice:hover:has(input:not(:disabled)) { border-color:#82977f; background:#f5f8ed; }
+.choice input { position:absolute; width:1px; height:1px; opacity:0; }
+.letter { flex:none; width:27px; height:28px; display:grid; place-items:center; border:1px solid #d9dfd0; border-radius:5px; background:#f4f5ea; color:#546653; font:700 14px/1 var(--mono); }
+.choice-text { flex:1; font-size:14px; font-weight:630; }
+.pick-mark { display:grid; flex:none; place-items:center; min-width:16px; height:16px; border-radius:50%; border:1.5px solid #a6b39f; color:#47664c; }
+.choice.is-picked { border-color:#507d5e; background:#edf4e7; box-shadow:inset 0 0 0 1px #507d5e; }
+.choice.is-picked .pick-mark { border-color:#48734e; }
+.choice.is-picked .pick-mark:before { content:""; width:8px; height:8px; background:#48734e; border-radius:50%; }
+.choice.is-locked { cursor:default; }
+.choice.is-correct { border-color:#5d8969; background:#eaf3e5; box-shadow:inset 0 0 0 1px #5d8969; }
+.choice.is-wrong { border-color:#bb846b; background:#faece1; box-shadow:inset 0 0 0 1px #bb846b; }
+.choice.is-correct .pick-mark,.choice.is-wrong .pick-mark { border:0; border-radius:0; height:auto; font-weight:800; color:#34613e; }
+.choice.is-wrong .pick-mark { color:#8a4c36; }
+.choice.is-correct .pick-mark:before,.choice.is-wrong .pick-mark:before { display:none; }
+.pick-mark .ic { width:16px; height:16px; }
+.choice.is-correct .letter { color:#305b3b; border-color:#acc5a5; }
+.choice.is-wrong .letter { color:#81472f; border-color:#d6af97; }
+.submit-row { display:flex; margin-top:16px; justify-content:flex-start; }
+.submit-row .btn { min-width:180px; }
+.simulator { margin-top:13px; padding:12px 14px; border:1px solid #c3d2bd; border-radius:8px; background:#f0f5eb; }
+.screen-title { gap:6px; color:#466049; font-size:12px; font-weight:760; }
+.screen-title .ic { width:16px; height:16px; }
+.sim-content { margin-top:6px; color:#3d5140; font-size:13px; line-height:1.7; }
+.mock-state { gap:6px; flex-wrap:wrap; }
+.mock-state strong { display:inline-flex; align-items:center; border:1px solid #afc6ac; border-radius:4px; padding:0 7px; color:#355c3f; background:#e1eddc; }
+.sim-content small { display:block; margin-top:4px; font-size:12px; }
+.sim-table { margin:3px 0 0; }
+.sim-table .row { padding:2px 0; }
+.feedback { margin-top:15px; border:1px solid #bbd1b7; border-left:4px solid #618e65; border-radius:8px; background:#edf5e7; padding:13px 15px; }
+.feedback.wrong { background:#fcf1e7; border-color:#e0c1ac; border-left-color:#b77853; }
+.outcome-title { gap:6px; }
+.outcome-title .ic { width:18px; height:18px; }
+.outcome-title h2 { font-size:17px; line-height:1.5; }
+.points-delta { margin-left:auto; font:700 14px/1.3 var(--mono); color:#366547; }
+.wrong .points-delta { color:#8b614a; }
+.feedback p { font-size:13px; margin-top:5px; line-height:1.8; }
+.right-answer { font-weight:720; }
+.stage-award { margin-top:9px; padding-top:7px; border-top:1px dashed #b9c5ab; gap:5px; font-size:12px; font-weight:700; }
+.stage-award img { width:24px; height:24px; image-rendering:pixelated; }
+.result-hero { margin-top:10px; border:1px solid #b6c6af; border-radius:14px; background-color:#e6efdf; background-image:radial-gradient(#adc4a83b .85px,transparent .95px); background-size:8px 8px; padding:24px 32px; display:flex; align-items:center; gap:25px; justify-content:space-between; box-shadow:0 3px 0 #d9dfce; }
+.result-hero h1 { font-size:clamp(30px,3.5vw,46px); line-height:1.35; letter-spacing:-.045em; margin:5px 0; }
+.result-hero p { font-size:14px; color:#445e4a; }
+.score-box { flex:none; min-width:190px; padding:13px 24px; text-align:center; border-radius:10px; border:1px solid #bccead; background:#fffdf2; }
+.score-box .score-meta { gap:5px; font-size:12px; font-weight:700; justify-content:center; color:#5c644b; }
+.score-meta .ic { width:15px; height:15px; fill:#f2c768; stroke:#97773e; }
+.score-big { white-space:nowrap; margin-top:4px; color:#2a5139; font-size:15px; font-weight:700; }
+.score-big b { font:800 42px/1.1 var(--mono); letter-spacing:-.07em; margin-right:3px; }
+.score-box .correct-number { font-size:12px; margin-top:3px; }
+.stamp-row { list-style:none; padding:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin:16px 0; }
+.stamp-row li { display:flex; align-items:center; gap:12px; border:1px solid #cbd2c0; border-radius:9px; padding:13px; background:#fffdf5; }
+.stamp-row .token { width:46px; height:46px; border-radius:11px; }
+.stamp-row .token img { width:31px; height:31px; }
+.stamp-row strong,.stamp-row small { display:block; }
+.stamp-row strong { font-size:14px; }
+.stamp-row small { font-size:12px; color:var(--muted); }
+.summary-actions { gap:10px; flex-wrap:wrap; margin:14px 0 23px; }
+.practice-result { margin:14px 0 0; padding:9px 15px; border:1px solid #c5d3bc; border-radius:7px; color:#3b5d43; background:#f0f5e8; font-size:14px; }
+.result-grid { display:grid; grid-template-columns:minmax(0,1.36fr) minmax(280px,.9fr); gap:22px; }
+.result-grid h2 { font-size:20px; margin-bottom:9px; }
+.review-list { border:1px solid #ccd1bf; border-radius:9px; overflow:hidden; background:#fffdf5; }
+.review-list details+details { border-top:1px solid #d9ddce; }
+.review-list summary { padding:11px 13px; list-style:none; cursor:pointer; }
+.review-list summary::-webkit-details-marker { display:none; }
+.review-list summary:hover { background:#f1f4e9; }
+.review-list summary:focus-visible { outline-offset:-4px; }
+.review-sum { gap:8px; }
+.review-sum .ic { width:15px; height:15px; }
+.review-sum .verdict { flex:none; width:25px; height:25px; display:grid; place-items:center; border-radius:6px; }
+.verdict.good { background:#e2efdd; color:#35613f; }
+.verdict.bad { background:#f7e5d7; color:#904b35; }
+.review-sum .r-num { font:700 12px/1 var(--mono); color:#657462; }
+.review-sum .r-title { flex:1; font-size:13px; font-weight:650; }
+.review-list details[open] .twirl { transform:rotate(180deg); }
+.review-detail { padding:0 15px 13px 46px; font-size:13px; line-height:1.8; }
+.review-detail p+p { margin-top:4px; }
+.review-detail b { color:#3b5941; }
+.finished-card { align-self:start; border:1px solid #d1c7a4; border-radius:10px; background:#fbf3d9; padding:16px 19px; }
+.finished-card .mini-label { color:#725e35; }
+.finished-card h2 { margin-top:5px; margin-bottom:5px; }
+.finished-card .paper-block { border-color:#d7cda9; margin-top:8px; padding-top:7px; }
+.finished-card dt { color:#61583b; font-size:12px; }
+.finished-card dd { font-size:13px; line-height:1.8; }
+dialog { width:min(480px,calc(100% - 28px)); max-height:85dvh; padding:22px 25px; color:var(--ink); border:1px solid #9eaf9b; border-radius:14px; background:var(--paper); box-shadow:0 12px 60px #163d2936; }
+dialog::backdrop { background:#19362b70; }
+.dialog-head { justify-content:space-between; gap:12px; }
+.dialog-head .mini-label .ic { width:18px; height:18px; }
+.icon-button { width:36px; height:36px; display:grid; place-items:center; border:1px solid #c8d0bd; border-radius:7px; }
+dialog h2 { margin:6px 0 8px; font-size:25px; }
+dialog>p,dialog li,dialog .guide-block p,.guide-note p { font-size:14px; line-height:1.8; }
+.guide-block { border-top:1px solid var(--soft-line); margin-top:14px; padding-top:12px; }
+.guide-block h3 { font-size:15px; margin-bottom:5px; }
+.guide-block ol { padding-left:1.5em; }
+.guide-block li+li { margin-top:3px; }
+.guide-note { align-items:flex-start; gap:9px; margin-top:17px; padding:12px; border-radius:7px; background:#edf2e6; }
+.guide-note p { font-size:12px; }
+.guide-note .ic { width:17px; height:17px; margin-top:2px; color:#587358; }
+.fallback { margin-block:70px; }
+@media(min-width:1400px) { .hero { margin-top:42px; } .hero-copy { padding:45px; } .map { margin-top:35px; } }
+@media(max-width:1000px) {
+  .wrap { width:calc(100% - 48px); }
+  .hero-copy { padding:31px 25px; } .hero h1 { font-size:clamp(35px,5.2vw,48px); }
+  .map-list { gap:14px; } .map-stop { gap:11px; padding:15px 10px; }
+  .map-stop .token { width:47px; height:47px; border-radius:11px; } .map-stop .token img { width:31px; height:31px; }
+  .map-stop h3 { font-size:16px; } .play-panel { gap:18px; padding:22px; grid-template-columns:minmax(0,1.45fr) minmax(245px,.9fr); }
+  .ref-paper { padding:14px 12px; } .reference { padding:12px; }
+}
+@media(max-width:760px) {
+  .wrap { width:calc(100% - 32px); } .header-row { min-height:61px; } .header-tools { gap:11px; }
+  .brand { font-size:19px; gap:8px; } .brand svg { width:33px; height:33px; }
+  .hero { margin-top:18px; grid-template-columns:1.1fr .85fr; }
+  .hero-copy { padding:24px 18px; } .hero-copy>p { font-size:14px; }
+  .hero h1 { font-size:clamp(29px,5.2vw,39px); } .hero-meta { gap:10px; margin:12px 0 15px; }
+  .studio { min-height:260px; } .studio-art { width:94%; }
+  .map { margin-top:23px; } .map-stop { flex-direction:column; align-items:flex-start; gap:8px; }
+  .section-title { font-size:20px; }
+  .play-panel { display:grid; grid-template-columns:1fr; grid-template-areas:"head" "ref" "answer"; padding:20px; gap:15px; }
+  .reference { padding:11px 13px; } .ref-label { margin-bottom:7px; }
+  .ref-paper { padding:11px 14px; } .ref-paper h2 { font-size:17px; margin:2px 0 6px; }
+  .ref-paper .paper-block { margin-top:6px; padding-top:5px; } .ref-paper h3,.ref-paper dt,.ref-paper dd,.ref-paper p { line-height:1.65; }
+  .track-step:not(:last-child):after { width:14px; } .step-track { gap:5px; }
+  .result-hero { padding:18px 20px; gap:16px; }
+  .score-box { min-width:145px; padding:10px 14px; }
+  .result-grid { grid-template-columns:1fr; gap:18px; }
+  .stamp-row li { gap:8px; padding:10px; } .stamp-row strong { font-size:13px; }
+}
+@media(max-width:560px) {
+  .wrap { width:calc(100% - 28px); } .header-row { min-height:58px; }
+  .header-tools .offline { display:none; } .guide-button { padding:6px 9px; min-height:36px; font-size:12px; gap:5px; }
+  .hero { grid-template-columns:1fr; position:relative; border-radius:12px; }
+  .hero-copy { padding:22px 21px 18px; } .hero h1 { font-size:clamp(30px,9.4vw,45px); margin:10px 0 8px; }
+  .hero-copy>p { line-height:1.7; } .hero-meta { margin:12px 0; font-size:12px; }
+  .hero .primary { min-width:0; width:100%; } .home-actions .btn { flex:1 0 100%; }
+  .studio { min-height:146px; height:clamp(150px,42vw,205px); border-left:0; border-top:1px dashed #b8c7b0; }
+  .studio-art { width:auto; height:91%; max-width:75%; margin:0 0 3px; }
+  .studio-caption { right:8px; bottom:7px; font-size:10px; padding:2px 6px; }
+  .studio:before { top:12px; left:12px; } .studio:after { top:12px; right:12px; }
+  .section-head { margin-bottom:10px; } .map-list { grid-template-columns:1fr; gap:10px; }
+  .map-list:before { top:0; left:37px; width:0; height:100%; border-top:0; border-left:2px dashed #a6b69d; }
+  .map-stop { flex-direction:row; align-items:center; padding:11px 14px; min-height:74px; gap:14px; }
+  .map-stop h3 { margin:1px 0 2px; } .map-stop .token { width:45px; height:45px; }
+  .foot-note { align-items:flex-start; font-size:11px; margin-top:11px; } .foot-note .ic { margin-top:2px; }
+  .footer { margin-top:22px; padding-top:12px; font-size:11px; }
+  .run-tools { margin-top:10px; } .run-status { flex-wrap:wrap; gap:7px; margin:5px 0 11px; }
+  .track-step { font-size:11px; gap:4px; } .track-step:not(:last-child):after { width:10px; margin:0; }
+  .track-step b { width:21px; height:21px; font-size:11px; } .question-index { font-size:11px; margin-left:auto; }
+  .play-panel { padding:17px 14px 18px; border-radius:11px; gap:13px; }
+  .question-head h1 { font-size:23px; line-height:1.4; margin:7px 0 8px; } .question-head>p { font-size:14px; }
+  .choice { min-height:56px; gap:9px; padding:9px; } .choice-text { font-size:14px; }
+  .letter { width:24px; height:25px; font-size:13px; }
+  .reference { padding:9px 10px; } .ref-paper { padding:10px 12px; } .submit-row .btn { width:100%; }
+  .feedback { padding:10px 12px; } .result-hero { flex-wrap:wrap; padding:17px; align-items:flex-start; gap:10px; }
+  .score-box { display:flex; justify-content:space-between; align-items:center; gap:8px; width:100%; }
+  .score-big b { font-size:31px; } .score-big { margin:0; } .score-box .correct-number { margin:0; }
+  .stamp-row { gap:6px; margin:12px 0; } .stamp-row li { flex-direction:column; text-align:center; padding:9px 2px; gap:5px; }
+  .stamp-row .token { width:36px; height:36px; border-radius:9px; } .stamp-row .token img { width:25px; height:25px; }
+  .stamp-row strong { font-size:11px; } .stamp-row small { font-size:10px; }
+  .summary-actions .btn { width:100%; } .summary-actions { gap:8px; }
+  .review-detail { padding-left:14px; } .review-sum { gap:6px; }
+  dialog { padding:17px 19px; }
+}
+@media(max-width:370px) {
+  .header-row { gap:5px; }
+  .brand { font-size:16px; letter-spacing:0; gap:6px; white-space:nowrap; }
+  .brand svg { width:28px; height:28px; }
+  .guide-button { gap:4px; padding:5px 7px; font-size:11px; white-space:nowrap; }
+}
+@media(prefers-reduced-motion:reduce) { *,*:before,*:after { transition:none!important; animation:none!important; scroll-behavior:auto!important; } }
+</style>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="glyph-bank" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="ic-flag" viewBox="0 0 24 24"><path d="M5 21V4m0 1c4-4 8 3 14-1v10c-6 4-10-3-14 1"/></symbol>
+      <symbol id="ic-book" viewBox="0 0 24 24"><path d="M3 5.5C7 4 10 5 12 7c2-2 5-3 9-1.5v14c-4-1.5-7-.5-9 1-2-1.5-5-2.5-9-1zm9 1.5v13"/></symbol>
+      <symbol id="ic-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+      <symbol id="ic-back" viewBox="0 0 24 24"><path d="M20 12H5m6-6-6 6 6 6"/></symbol>
+      <symbol id="ic-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></symbol>
+      <symbol id="ic-stack" viewBox="0 0 24 24"><rect x="7" y="4" width="12" height="14" rx="2"/><path d="M4 8v10a3 3 0 0 0 3 3h8m-5-12h6m-6 4h4"/></symbol>
+      <symbol id="ic-pin" viewBox="0 0 24 24"><path d="M18.5 9.5c0 4-6.5 10.5-6.5 10.5S5.5 13.5 5.5 9.5a6.5 6.5 0 1 1 13 0Z"/><circle cx="12" cy="9.5" r="2"/></symbol>
+      <symbol id="ic-star" viewBox="0 0 24 24"><path d="m12 2.8 2.7 5.7 6.3.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.4l6.3-.9Z"/></symbol>
+      <symbol id="ic-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5m0-9v.3"/></symbol>
+      <symbol id="ic-check" viewBox="0 0 24 24"><path d="m4.5 12 5 5L20 6.5"/></symbol>
+      <symbol id="ic-cross" viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18"/></symbol>
+      <symbol id="ic-doc" viewBox="0 0 24 24"><path d="M5 3.5h9l5 5v12H5Zm9 0v5h5M8 12h8m-8 4h6"/></symbol>
+      <symbol id="ic-folder" viewBox="0 0 24 24"><path d="M3 6h7l2 2h9v11H3Zm0 0V4h7l2 2"/></symbol>
+      <symbol id="ic-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></symbol>
+      <symbol id="ic-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 19v-2a6 6 0 0 1 12 0v2m1-13a3 3 0 0 1 0 6m2 2c2.2.5 3 2 3 4v1"/></symbol>
+      <symbol id="ic-replay" viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 1 7M4 4v7h7"/></symbol>
+      <symbol id="ic-chevron" viewBox="0 0 24 24"><path d="m8 10 4 4 4-4"/></symbol>
+      <symbol id="ic-map" viewBox="0 0 24 24"><path d="m3 5 6-2 6 3 6-2v15l-6 2-6-3-6 2Zm6-2v15m6-12v15"/></symbol>
+      <symbol id="ic-monitor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 17v3m-5 1h10"/></symbol>
+      <symbol id="ic-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="2.5"/></symbol>
+    </defs>
+  </svg>
+  <a href="#app" class="skip">本文へ移動</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <button type="button" class="brand" id="brand" aria-label="しごとクエスト　クエストマップへ">
+        <svg width="42" height="42" viewBox="0 0 42 42" aria-hidden="true" shape-rendering="crispEdges"><path fill="#214d44" d="M5 1h32v4h4v32h-4v4H5v-4H1V5h4z"/><path fill="#478174" d="M5 5h32v2H7v26H5z"/><path fill="#ba813d" d="M9 16h7v-4h7v3h9v15h-4v3H10z"/><path fill="#ffd480" d="M9 13h8v-3h7v4h9v4H9z"/><path fill="#f2b657" d="M9 18h23v10h-3v3H9z"/><path fill="#214d44" d="M14 21h3v3h-3zm9 0h3v3h-3z"/></svg>
+        <span>しごとクエスト</span>
+      </button>
+      <div class="header-tools">
+        <span class="offline"><span class="status-dot"></span>オフライン教材</span>
+        <button type="button" id="guide-open" class="guide-button">
+          <svg class="ic" aria-hidden="true"><use href="#ic-book"/></svg><span>研修ガイド</span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap" id="app" tabindex="-1">
+    <div class="fallback"><h1>しごとクエスト</h1><p>教材を操作するには、このHTMLファイルをダウンロードし、JavaScriptが有効なブラウザで開いてください。</p></div>
+  </main>
+  <footer class="wrap footer">
+    <svg class="ic" aria-hidden="true"><use href="#ic-info"/></svg>
+    <span>この教材の事例・システム・社内ルールは、すべて研修用の架空設定です。</span>
+  </footer>
+  <dialog id="guide" aria-labelledby="guide-title">
+    <div class="dialog-head"><div class="mini-label"><svg class="ic" aria-hidden="true"><use href="#ic-book"/></svg>しごとクエスト</div><button id="guide-close" class="icon-button" type="button" aria-label="研修ガイドを閉じる"><svg class="ic" aria-hidden="true"><use href="#ic-cross"/></svg></button></div>
+    <h2 id="guide-title">研修ガイド</h2>
+    <p>あなたは「こもれび研修室」の教材担当です。架空の引き継ぎシステム「バトンノート」を初めて使う新人に、練習カードを届けましょう。</p>
+    <div class="guide-block"><h3>進め方</h3><ol><li>画面の資料を読み、3つの選択肢から1つ選びます。</li><li>操作や配布設定の問題では、選択を変えると練習画面の表示も変わります。</li><li>「回答を確定する」を押すと、正解と理由が分かります。</li></ol></div>
+    <div class="guide-block"><h3>得点とスタンプ</h3><p>1問正解で10点、6問で60点満点です。各ステージの2問に答えるとスタンプが1つ集まります。終了後は間違えた問題だけを復習できます。復習の得点は本編とは別に表示します。</p></div>
+    <div class="guide-note"><svg class="ic" aria-hidden="true"><use href="#ic-lock"/></svg><p>操作と採点はこのブラウザ内で完結します。回答はページを閉じるか再読み込みすると消去されます。</p></div>
+  </dialog>
+  <script>(() => {
+"use strict";
+const art = {
+  studio: "data:image/png;base64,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",
+  pencil: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACQAAAAkCAYAAADhAJiYAAABYElEQVR42mNgGAWjgDLASGsLTML8/uOSO7NqE4b9TAPlGFzyjPRwzEp9CQz58IsvsIYU00A4Bl0cWT0TraMJOSSIcRQTrRxzen49yY6iqoOwOYZYR1HdQbhChhxHMVHTMbvjORk+HOjCUIPPUeh8Jmo6hoGBgUFA15mB4e1ZohyFLeszUd0xUEBqSFEUQgQdc3kvQUch5y6KCkZiHcPAwMBw/fpHhuPTq1H0wxwJCyH0+oyZlo6BAd6vZxk4FKwZPhzoYnBd+B1v5cpIa8doavLD2YQcQ3SU0csxRDmIno4h6CB6OwZvGqLUMcgOIdYxOB1ETccQ6xCcUTaQjiGYhlwXfqerY4jKZaYlW+jmGKxpCBZlsDrHNLGRATkKaekYokIIuYamtWMwHISrHwVzVN4pNpo6BiPK8DVF0aOPnDKGIgcRC6jpGAYGBgYWci02CfP7T23HYC2hyQmlUUBPAADq7ijIwor0TQAAAABJRU5ErkJggg==",
+  book: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACQAAAAkCAYAAADhAJiYAAABZElEQVR42u2XoY7CQBCGf0gNb3AGiyM1VHEGgSLpJSdA16J4A8IbnDqLBkFCE1QF5qp6huCwGN4ACWphmdJ2Z4HSwP6q2bYz387+7e4ARkZGL6xG1z00uu5BHrPoA2kB/qd+iZMMACb2x8V4b7VLfa/EAVIBozEoUMX7Pl27g99YTOta0Gg8TIRxvFEsqQgmj/s/fQDAfjxjVdTiVIbCOt7oalUEjKrsVh2r5RqJFeLCCTAVkCCM0G46ifdTgfzF/LzenS8WbBBGAIBPMp4GkwkkQ8hwKoAi8X6zZU1Eecm4FdJVOY8k8qdeCKAgjPBXq15462mmRq16NnLTQfsWD93D1FwVztRWXh5Srd7jPcRcPuMhLSCxWars+IUwtQDOApMPYFpAdquuBZYFwol702cvEonDFYXhTvDu/yFaGRlUC4gTIGn28nGU26nEug5ui0PB6IS4MNpAWa2TDkguXajRW+gIshaTybqDclwAAAAASUVORK5CYII=",
+  send: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACQAAAAkCAYAAADhAJiYAAABM0lEQVR42u3XMQ7CMAwFULfKwn3aI3Tt2BX1AoiRDXVjRFwAdWVk5Qhwn45lCrJCnDSOU4QUj0SQl28TtQC5cuWSqapr56prZ/PzYk0Atfa63YvkIBfABVO/BNiqSA14Xo8AAFD3gzcdAACVCoDLh8GlUgB8mP1hB+fThQaF9N8HWIJhJcQBcNuE//ZqTYgvHQCAUuKEoRhqfj4gHBkXxU3G3LvECzbYElRsm5wtC0Xhtcd2E4UhZ8iWlomq++EL04xTFMY51La0NMDEhSSDB9rWjXLJHYG/SGFwOjFVci4vDbFhuK0KBlEtksSwQVyMb36iQeZmrhs4SUL6VM04kUMcixJLCLfAlxbVLjGQ3sDciJNW8DO1+TBHnXbpa49oQq4fdq0leeuQTlR8qKWTyvU39QYRNqm8jkVJzgAAAABJRU5ErkJggg=="
+};
+
+const stages = [
+  {title:"入力を整える", short:"入力", desc:"AIに渡す練習用の素材を選ぶ", token:"pencil", stamp:"えんぴつ"},
+  {title:"手順を確かめる", short:"照合", desc:"AIの説明を公式手引きと照合する", token:"book", stamp:"手引き"},
+  {title:"教材を届ける", short:"配布", desc:"配布先と閲覧権限を確かめる", token:"send", stamp:"紙ひこうき"}
+];
+
+const questions = [
+  {
+    stage:0, type:"選択クイズ", ref:"rule", title:"AIに渡せる素材はどれ？",
+    scene:"明日の新人研修で、引き継ぎメモの書き方を教えます。こもれび研修室の入力ルールを読み、練習用AIに渡せる素材を1つ選んでください。",
+    options:["実際の引き継ぎメモから、人名だけを消したもの",
+             "教材用に創作した例文「青いノートを返却棚に戻しました」",
+             "昨日の実際の引き継ぎを、担当者が一行に要約したもの"],
+    correct:1,
+    reasons:["人名を消しても、出発点は実際の業務記録です。研修室のルールでは、練習用AIに渡せません。",
+             "青いノートの例文は、教材用に一から作った設定です。実際の業務記録を使わずに、メモの書き方を練習できます。",
+             "短くまとめても、もとになった記録は実際の引き継ぎです。研修室が入力を認めているのは、教材用に創作した素材です。"],
+    lesson:"入力前に、素材を何から作ったのかを確認しましょう。"
+  },
+  {
+    stage:0, type:"シナリオ判断", ref:"message", title:"同僚が実際の画面画像を持ってきたら？",
+    scene:"同僚から、練習カードの挿絵に使えそうな画面画像を見せられました。練習用AIにカード作りを頼みます。どの方法を選びますか？",
+    options:["画面画像を添え、名前を消してから挿絵を作るよう頼む",
+             "画面画像から日付と担当欄だけを切り取り、見本として添える",
+             "教材用に作った「青いノート」の例文だけを渡し、挿絵を頼む"],
+    correct:2,
+    reasons:["名前を消すように頼む時点で、元の画面画像をAIに渡しています。入力前に素材を選び直す必要があります。",
+             "切り取った部分も実際の画面から得た資料です。画面の一部なら使える、という例外はこの研修室のルールにありません。",
+             "用意済みの練習文だけで挿絵を作れます。元の画面をAIへ渡す必要がなく、教材づくりも進められます。"],
+    lesson:"カードに必要なのは、返却を伝える場面です。架空の道具と動作だけで、その場面を表せます。"
+  },
+  {
+    stage:1, type:"資料照合クイズ", ref:"manual", title:"AIの操作説明は、そのまま使える？",
+    scene:"AIは「下書き保存を押すと、リーダーに確認が届きます」と書きました。架空システム「バトンノート」の公式手引きで版と操作を照合し、教材に載せる説明を選んでください。",
+    options:["「下書き保存」は自分用の保存。リーダーに頼むには「確認を依頼」を選ぶ",
+             "AIの説明どおり、「下書き保存」を押せばリーダーに確認が届く",
+             "「下書き保存からの自動依頼」と「確認を依頼」を、どちらも現行の手順として載せる"],
+    correct:0,
+    reasons:["現行の第2版には、保存と確認依頼が別の操作として載っています。教材に使うボタン名と動作の両方を確認できました。",
+             "自動依頼は旧版の動作です。現行の第2版で「下書き保存」を押しても、リーダーへの確認依頼は届きません。",
+             "第1版と第2版は動作が異なります。両方を現行手順として載せると、新人が保存しただけで確認を頼めたと思ってしまいます。"],
+    lesson:"操作名が同じでも、版が変わると動作が変わる場合があります。今回の教材には現行の第2版を使います。"
+  },
+  {
+    stage:1, type:"操作シミュレーション", ref:"manual", sim:"request", title:"カードを「確認待ち」にしよう",
+    scene:"練習カードは下書きです。リーダーに内容を確かめてもらうには、どのボタンを押しますか？　選択を変えると練習画面の状態が切り替わります。",
+    options:["プレビュー", "確認を依頼", "下書き保存"], correct:1,
+    reasons:["「プレビュー」は自分の画面で見え方を確かめる操作です。カードは下書きのままで、確認先は設定されません。",
+             "「確認を依頼」を選ぶと、状態が「確認待ち」に変わり、確認先に研修リーダーが表示されます。",
+             "「下書き保存」は編集内容を自分用に残す操作です。現行版では、この操作だけではリーダーに確認が届きません。"],
+    lesson:"操作したあと、状態が「確認待ち」、確認先が「研修リーダー」になったことまで確かめます。"
+  },
+  {
+    stage:2, type:"設定シミュレーション", ref:"distribution", sim:"access", title:"A班の3人に、読む権限だけで配るには？",
+    scene:"リーダーの確認が終わり、配布の準備が整いました。共有設定を1つ選び、A班の受講者と対象外の社員で教材の見え方がどう変わるか確かめてください。",
+    options:["社内全員に共有し、閲覧のみにする",
+             "研修A班だけに共有し、編集も許可する",
+             "研修A班だけに共有し、閲覧のみにする"],
+    correct:2,
+    reasons:["権限は閲覧のみですが、参加していないB班の社員も読める設定です。配布先をA班の3人に絞ります。",
+             "配布先は正しくても、受講者が教材を書き換えられます。読み合わせが目的なので、この班に必要な権限は閲覧のみです。",
+             "A班の3人は読むことができ、対象外の社員には開けません。配布先と操作権限の両方が指示書に合っています。"],
+    lesson:"配布先の「誰に」と、権限の「何ができるか」をセットで確かめましょう。"
+  },
+  {
+    stage:2, type:"シナリオ判断", ref:"access-list", title:"配布直前、予定外の共有先が残っていたら？",
+    scene:"配布用に複製したカードを開くと、前回の見学メンバー1人が共有先に残っていました。今回の対象は研修A班の3人だけです。配る前にどうしますか？",
+    options:["見学メンバーを共有先から外し、A班の3人だけが閲覧できることを確認する",
+             "共有先はそのままにして、案内メッセージをA班の3人だけに送る",
+             "共有先はそのままにして、A班への案内に載せるリンクを作り直す"],
+    correct:0,
+    reasons:["個別に付いていた見学メンバーの権限も見直せました。最後に、残った共有先と権限を配布指示書と照合してから配ります。",
+             "案内の宛先を絞っても、一覧に残った見学メンバーの閲覧権限は変わりません。配布前に共有先そのものを修正します。",
+             "この練習画面では、リンクを作り直しても個別に付けた閲覧権限は引き継がれます。まず共有先一覧を修正します。"],
+    lesson:"教材を複製したときは、前回の共有先が残っていないか、配布前に一覧で確かめましょう。"
+  }
+];
+
+const app = document.getElementById("app");
+const guide = document.getElementById("guide");
+const letters = ["A","B","C"];
+const pointsPerAnswer = 10;
+const questionIds = questions.map((question, index) => index);
+let mainRun = null;
+let practiceRun = null;
+let currentMode = "main";
+let screen = "home";
+
+function icon(name) {
+  return `<svg class="ic" aria-hidden="true" focusable="false"><use href="#ic-${name}"></use></svg>`;
+}
+function token(stageIndex) {
+  const stage = stages[stageIndex];
+  return `<span class="token s${stageIndex+1}" aria-hidden="true"><img alt="" src="${art[stage.token]}"></span>`;
+}
+function button(action, label, variant = "primary", glyph = "arrow") {
+  return `<button type="button" data-act="${action}" class="btn ${variant}">${label}${glyph ? icon(glyph) : ""}</button>`;
+}
+function newRun(ids) {
+  return {ids:[...ids], pos:0, answers:new Map(), picked:null, version:"current", finished:false};
+}
+function activeRun() {
+  return currentMode === "practice" ? practiceRun : mainRun;
+}
+function rightCount(run) {
+  return run.ids.filter(id => run.answers.get(id) === questions[id].correct).length;
+}
+function missed() {
+  return mainRun.ids.filter(id => mainRun.answers.has(id) && mainRun.answers.get(id) !== questions[id].correct);
+}
+function stageIds(stageIndex) {
+  return questionIds.filter(id => questions[id].stage === stageIndex);
+}
+function hasStamp(stageIndex) {
+  return mainRun && stageIds(stageIndex).every(id => mainRun.answers.has(id));
+}
+function setView(html, focusId, toTop) {
+  app.innerHTML = html;
+  if (toTop) window.scrollTo(0,0);
+  if (!focusId) return;
+  const target = document.getElementById(focusId);
+  if (!target) return;
+  target.focus({preventScroll:true});
+  if (!toTop) target.scrollIntoView({block:"nearest",behavior:"instant"});
+}
+
+function renderHome(moveFocus = true) {
+  screen = "home";
+  const practicing = practiceRun && !practiceRun.finished;
+  const completed = mainRun && mainRun.finished;
+  const cta = practicing ? "復習を再開する" : completed ? "本編の結果を見る" : mainRun ? "続きから再開する" : "クエストを始める";
+  const route = stages.map((s,i) => `<li class="map-stop s${i+1}">${token(i)}
+    <div><div class="stage-num" aria-label="ステージ ${i+1}">STAGE 0${i+1}</div><h3>${s.title}</h3><p>${s.desc}</p></div>
+    ${hasStamp(i) ? `<span class="earned" aria-label="スタンプ獲得">${icon("check")}</span>` : ""}</li>`).join("");
+  setView(`<section class="hero" aria-labelledby="home-title">
+    <div class="hero-copy">
+      <div class="mini-label mission-label">${icon("flag")}今回のミッション</div>
+      <h1 id="home-title" tabindex="-1">引き継ぎメモを<br><span class="highlighter">教材にしよう。</span></h1>
+      <p>あなたは「こもれび研修室」の教材担当。練習用AIと一緒に、新人に渡す練習カードを作りましょう。</p>
+      <div class="hero-meta"><span>${icon("stack")}全6問</span><span>${icon("clock")}約5分</span></div>
+      <div class="home-actions">${button("home-primary",cta)}${practicing ? button("results","本編の結果","secondary","") : ""}</div>
+    </div>
+    <figure class="studio"><img class="studio-art" alt="練習カードを作る研修机。パソコンの横に手引きとマグカップが置かれている。" src="${art.studio}">
+      <figcaption class="studio-caption">${icon("pin")}こもれび研修室</figcaption></figure>
+    </section>
+    <section class="map" aria-labelledby="map-title"><div class="section-head"><h2 class="section-title" id="map-title">${icon("map")}クエストマップ</h2><span class="small-caption">各ステージ 2問</span></div>
+      <ol class="map-list">${route}</ol>
+      <p class="foot-note">${icon("star")}正解は1問10点。各ステージの2問に答えると、スタンプが集まります。</p>
+    </section>`, moveFocus ? "home-title" : null, moveFocus);
+}
+
+function manualBody(version) {
+  return version === "current" ? `<p>新人用の教材には、この版を使います。</p>
+    <dl><div class="paper-block"><dt>下書き保存</dt><dd>自分用に保存する。状態は「下書き」。</dd></div>
+    <div class="paper-block"><dt>確認を依頼</dt><dd>研修リーダーに届ける。状態は「確認待ち」。</dd></div>
+    <div class="paper-block"><dt>プレビュー</dt><dd>自分の画面で見え方を確かめる。状態は変わらない。</dd></div></dl>` :
+    `<p>以前の版です。現行の研修では使いません。</p><dl><div class="paper-block"><dt>下書き保存</dt>
+    <dd>この旧版では、保存と同時にリーダーへ確認を依頼していました。</dd></div></dl>`;
+}
+function refContent(kind, version) {
+  const top = (kicker, title) => `<div class="ref-kicker">${kicker}</div><h2>${title}</h2>`;
+  switch (kind) {
+    case "rule":
+      return top("こもれび研修室","AIへの入力ルール") + `<p>練習用AIに渡せるのは、教材用に一から作った架空の素材だけです。</p>
+        <div class="paper-block"><h3>使わない素材</h3><p>実際の業務記録や画面画像。抜粋・要約・一部を隠したものも含みます。</p></div>`;
+    case "message":
+      return top("教材担当の作業メモ","挿絵に使えるもの") + `<dl><div class="paper-block"><dt>同僚が見せたもの</dt><dd>実際の画面画像。研修用に作ったものではありません。</dd></div>
+        <div class="paper-block"><dt>用意済みの練習文</dt><dd>「青いノートを返却棚に戻しました」<br>教材用に一から創作した例文です。</dd></div></dl>
+        <p class="paper-note">この研修室では、AI入力に使えるのは創作した素材だけです。</p>`;
+    case "manual":
+      return top("バトンノート｜架空のシステム","公式操作手引き") + `<div class="version-switch" role="group" aria-label="手引きの版を切り替える">
+        <button type="button" data-version="current" aria-controls="manual-body" aria-pressed="${version === "current"}">第2版・現行</button>
+        <button type="button" data-version="old" aria-controls="manual-body" aria-pressed="${version === "old"}">第1版・旧版</button>
+        </div><div id="manual-body" aria-live="polite">${manualBody(version)}</div>`;
+    case "distribution":
+      return top("こもれび研修室","今回の配布指示書") + `<dl class="ref-table"><div class="row"><dt>目的</dt><dd>教材の読み合わせ</dd></div>
+        <div class="row"><dt>配布先</dt><dd>研修A班の3人だけ</dd></div>
+        <div class="row"><dt>受講者の権限</dt><dd>閲覧のみ</dd></div></dl><p class="paper-note">班に参加していない社員は対象外です。</p>`;
+    case "access-list":
+      return top("バトンノート｜練習画面","複製後の共有先一覧") + `<dl class="ref-table"><div class="row"><dt>研修A班（3人）</dt><dd>閲覧のみ</dd></div>
+        <div class="row"><dt>見学メンバー（1人）</dt><dd>閲覧のみ</dd></div></dl>
+        <div class="paper-block"><h3>今回の配布指示</h3><p>研修A班の3人にだけ、閲覧を許可する。</p></div>
+        <p class="paper-note">この練習画面では、個別の共有先はリンクを作り直しても残ります。</p>`;
+    default: return "";
+  }
+}
+function simBody(kind, pick) {
+  if (kind === "request") {
+    const states = [
+      ["下書き","未指定","自分の画面にカードのプレビューが表示されました。"],
+      ["確認待ち","研修リーダー","リーダーの確認一覧にカードが加わりました。"],
+      ["下書き","未指定","編集中のカードを自分用に保存しました。"]
+    ];
+    const [state,recipient,hint] = states[pick] || ["下書き","未指定","操作を選ぶと、カードの状態と確認先が変わります。"];
+    return `<p class="mock-state">状態 <strong>${state}</strong>　確認先 <b>${recipient}</b></p><small>${hint}</small>`;
+  }
+  if (pick === null) return `<p>共有設定を選ぶと、A班と対象外のB班で、何ができるかを見比べられます。</p>`;
+  const [a,b] = [["閲覧できる","閲覧できる"],["閲覧・編集できる","開けない"],["閲覧できる","開けない"]][pick];
+  return `<dl class="sim-table"><div class="row"><dt>A班の受講者</dt><dd>${a}</dd></div><div class="row"><dt>B班の社員（対象外）</dt><dd>${b}</dd></div></dl>`;
+}
+function renderSim(q, pick) {
+  if (!q.sim) return "";
+  const mockTitle = q.sim === "request" ? "バトンノートの操作結果" : "相手からの見え方";
+  return `<div class="simulator"><div class="screen-title">${icon(q.sim === "request" ? "monitor" : "eye")}${mockTitle}（練習画面）</div>
+    <div class="sim-content" id="sim-content" aria-live="polite" aria-atomic="true">${simBody(q.sim,pick)}</div></div>`;
+}
+function renderChoices(q, pick, locked) {
+  return q.options.map((text,i) => {
+    const selected = i === pick;
+    const good = locked && i === q.correct;
+    const bad = locked && selected && !good;
+    const classes = ["choice", selected && "is-picked", locked && "is-locked", good && "is-correct", bad && "is-wrong"].filter(Boolean).join(" ");
+    const mark = good ? icon("check") : bad ? icon("cross") : "";
+    const status = good ? (selected ? "選んだ回答・正解" : "正解") : bad ? "選んだ回答・不正解" : "";
+    return `<label class="${classes}"><input type="radio" name="answer" value="${i}" ${selected ? "checked" : ""} ${locked ? "disabled" : ""}>
+      <span class="letter" aria-hidden="true">${letters[i]}</span><span class="choice-text">${text}</span><span class="pick-mark" aria-hidden="true">${mark}</span><span class="sr">${status}</span></label>`;
+  }).join("");
+}
+function getProgress(run, stageIndex, isPractice) {
+  const track = stages.map((s,i) => {
+    const current = i === stageIndex;
+    const past = !isPractice && !current && hasStamp(i);
+    return `<li class="track-step ${current ? "current" : past ? "past" : ""}" ${current ? 'aria-current="step"' : ""}><b aria-hidden="true">${past ? icon("check") : i+1}</b><span>${s.short}</span></li>`;
+  }).join("");
+  return `<div class="run-status"><ol class="step-track" aria-label="ステージの進行">${track}</ol>
+    <div class="question-index">${isPractice ? "復習" : "本編"}　${run.pos+1} / ${run.ids.length} 問</div></div>`;
+}
+function feedback(q, pick, completeStage) {
+  const correct = pick === q.correct;
+  const s = stages[q.stage];
+  return `<section class="feedback ${correct ? "right" : "wrong"}" id="feedback" tabindex="-1" aria-labelledby="outcome-heading">
+    <div class="outcome-title">${icon(correct ? "check" : "cross")}<h2 id="outcome-heading">${correct ? "正解！" : "不正解"}</h2><span class="points-delta">+${correct ? 10 : 0} 点</span></div>
+    <p>${q.reasons[pick]}</p>
+    ${correct ? "" : `<p class="right-answer">正解　${letters[q.correct]}．${q.options[q.correct]}</p>`}
+    <p>${q.lesson}</p>
+    ${completeStage ? `<div class="stage-award"><img alt="" src="${art[s.token]}">「${s.stamp}」スタンプを獲得！</div>` : ""}</section>`;
+}
+
+function renderPlay(focusId = "question-title", toTop = true) {
+  screen = "play";
+  const run = activeRun();
+  const id = run.ids[run.pos];
+  const q = questions[id];
+  const isPractice = currentMode === "practice";
+  const locked = run.answers.has(id);
+  const pick = locked ? run.answers.get(id) : run.picked;
+  const nextId = run.ids[run.pos+1];
+  const completeStage = !isPractice && locked && hasStamp(q.stage);
+  const nextLabel = nextId === undefined ? (isPractice ? "復習の結果を見る" : "結果を見る")
+    : !isPractice && questions[nextId].stage !== q.stage ? `ステージ ${questions[nextId].stage+1} へ` : "次の問題へ";
+  setView(`<div class="run-tools"><button type="button" data-act="map" class="crumb">${icon("back")}クエストマップ</button>
+    <div class="score-chip" aria-label="${isPractice ? "復習" : "本編"}の得点　${rightCount(run)*pointsPerAnswer} 点 / ${run.ids.length*pointsPerAnswer} 点">${icon("star")}${isPractice ? "復習得点" : "得点"} <b>${rightCount(run)*pointsPerAnswer}</b> / ${run.ids.length*pointsPerAnswer} 点</div></div>
+    ${getProgress(run,q.stage,isPractice)}
+    <div class="play-panel">
+      <div class="question-head"><div class="question-tags"><span class="stage-num">STAGE 0${q.stage+1}</span><span class="type-tag">${q.type}</span></div>
+        <h1 id="question-title" tabindex="-1">${q.title}</h1><p>${q.scene}</p></div>
+      <aside class="reference" aria-label="問題を解くための資料"><div class="ref-label">${icon("folder")}手元の資料</div>
+        <div class="ref-paper">${refContent(q.ref,run.version)}</div></aside>
+      <div class="answer-area"><fieldset aria-label="回答を1つ選ぶ"><legend class="sr">回答を1つ選んでください</legend>
+        <div class="choice-list">${renderChoices(q,pick,locked)}</div></fieldset>
+        ${renderSim(q,pick)}
+        ${locked ? feedback(q,pick,completeStage) : ""}
+        <div class="submit-row">${locked ? button("next",nextLabel) :
+          `<button type="button" class="btn primary" data-act="submit" ${pick === null ? "disabled" : ""}>回答を確定する${icon("check")}</button>`}</div></div>
+    </div>`,focusId,toTop);
+}
+
+function reviewItem(id) {
+  const q = questions[id];
+  const pick = mainRun.answers.get(id);
+  const correct = pick === q.correct;
+  return `<details><summary><span class="review-sum"><span class="verdict ${correct ? "good" : "bad"}">${icon(correct ? "check" : "cross")}<span class="sr">${correct ? "正解" : "不正解"}</span></span>
+    <span class="r-num">Q${id+1}</span><span class="r-title">${q.title}</span><span class="twirl">${icon("chevron")}</span></span></summary>
+    <div class="review-detail"><p><b>あなたの回答</b>　${letters[pick]}．${q.options[pick]}</p>
+    ${correct ? "" : `<p><b>正解</b>　${letters[q.correct]}．${q.options[q.correct]}</p>`}<p>${q.reasons[pick]}</p><p>${q.lesson}</p></div></details>`;
+}
+function renderResults() {
+  if (!mainRun || !mainRun.finished) return;
+  screen = "results";
+  currentMode = "main";
+  const wrong = missed();
+  const total = rightCount(mainRun);
+  const practiceSummary = practiceRun && practiceRun.finished
+    ? `<div class="practice-result"><b>直近の復習</b>　${rightCount(practiceRun)} / ${practiceRun.ids.length} 問正解（${rightCount(practiceRun)*pointsPerAnswer} / ${practiceRun.ids.length*pointsPerAnswer} 点）</div>` : "";
+  const stamps = stages.map((s,i) => {
+    const ids = stageIds(i);
+    const hits = ids.filter(id => mainRun.answers.get(id) === questions[id].correct).length;
+    return `<li>${token(i)}<div><strong>${s.title}</strong><small>${hits} / ${ids.length} 問正解</small></div></li>`;
+  }).join("");
+  setView(`<div class="run-tools"><button class="crumb" type="button" data-act="map">${icon("back")}クエストマップ</button></div>
+    <div class="result-hero"><div><div class="mini-label">${icon("flag")}本編の結果</div>
+    <h1 id="result-title" tabindex="-1">クエスト完了！</h1><p>${wrong.length ? "3つのスタンプがそろいました。迷った判断は、もう一度練習できます。" : "全問正解です。入力・照合・配布の3つのスタンプがそろいました。"}</p></div>
+    <div class="score-box"><div class="score-meta">${icon("star")}本編の得点</div><div class="score-big"><b>${total*pointsPerAnswer}</b> / 60 点</div>
+    <p class="correct-number">${total} / 6 問正解</p></div></div>
+    ${practiceSummary}
+    <ul class="stamp-row" aria-label="獲得したスタンプとステージ別の正解数">${stamps}</ul>
+    <div class="summary-actions">${wrong.length ? button("practice",practiceRun && !practiceRun.finished ? "復習を再開する" : `間違えた ${wrong.length} 問を復習`,"primary","replay") : ""}
+    ${button("restart","最初から再挑戦",wrong.length ? "secondary" : "primary","replay")}</div>
+    <div class="result-grid"><section><h2>回答を振り返る</h2><div class="review-list">${questionIds.map(reviewItem).join("")}</div></section>
+    <aside class="finished-card"><div class="mini-label">${icon("doc")}新人に渡す練習カード・完成見本</div><h2>ノート返却の引き継ぎ</h2>
+      <dl><div class="paper-block"><dt>① 教材用に創作した例文</dt><dd>「青いノートを返却棚に戻しました」</dd></div>
+      <div class="paper-block"><dt>② 確認を頼む操作（手引き第2版）</dt><dd>「確認を依頼」を選び、状態が「確認待ち」、確認先が「研修リーダー」になったことを確かめる。</dd></div>
+      <div class="paper-block"><dt>③ 配布前の設定</dt><dd>共有先は研修A班の3人だけ。全員が閲覧のみで、他の共有先が残っていないことを確かめる。</dd></div></dl>
+    </aside></div>`,"result-title",true);
+}
+
+function startMain() {
+  mainRun = newRun(questionIds);
+  practiceRun = null;
+  currentMode = "main";
+  renderPlay();
+}
+function startPractice() {
+  if (!mainRun || !mainRun.finished || !missed().length) return;
+  if (!practiceRun || practiceRun.finished) practiceRun = newRun(missed());
+  currentMode = "practice";
+  renderPlay();
+}
+function submitAnswer() {
+  if (screen !== "play") return;
+  const run = activeRun();
+  const id = run.ids[run.pos];
+  if (run.answers.has(id) || !Number.isInteger(run.picked) || !questions[id].options[run.picked]) return;
+  run.answers.set(id,run.picked);
+  renderPlay("feedback",false);
+}
+function nextQuestion() {
+  if (screen !== "play") return;
+  const run = activeRun();
+  if (!run.answers.has(run.ids[run.pos])) return;
+  if (run.pos === run.ids.length-1) {
+    run.finished = true;
+    renderResults();
+    return;
+  }
+  run.pos++;
+  run.picked = null;
+  run.version = "current";
+  renderPlay();
+}
+app.addEventListener("change", event => {
+  if (screen !== "play" || !event.target.matches('input[name="answer"]')) return;
+  const run = activeRun();
+  const id = run.ids[run.pos];
+  if (run.answers.has(id)) return;
+  run.picked = Number(event.target.value);
+  app.querySelectorAll(".choice").forEach(label => label.classList.toggle("is-picked",label.querySelector("input").checked));
+  app.querySelector('[data-act="submit"]').disabled = false;
+  const sim = document.getElementById("sim-content");
+  if (sim) sim.innerHTML = simBody(questions[id].sim,run.picked);
+});
+app.addEventListener("click", event => {
+  const versionButton = event.target.closest("[data-version]");
+  if (versionButton && screen === "play") {
+    const run = activeRun();
+    run.version = versionButton.dataset.version;
+    app.querySelectorAll("[data-version]").forEach(b => b.setAttribute("aria-pressed",String(b === versionButton)));
+    document.getElementById("manual-body").innerHTML = manualBody(run.version);
+    return;
+  }
+  const control = event.target.closest("[data-act]");
+  if (!control || control.disabled) return;
+  switch (control.dataset.act) {
+    case "home-primary":
+      if (practiceRun && !practiceRun.finished) startPractice();
+      else if (mainRun && mainRun.finished) renderResults();
+      else if (mainRun) {currentMode = "main"; renderPlay();}
+      else startMain();
+      break;
+    case "map": renderHome(); break;
+    case "restart": startMain(); break;
+    case "practice": startPractice(); break;
+    case "results": renderResults(); break;
+    case "submit": submitAnswer(); break;
+    case "next": nextQuestion(); break;
+  }
+});
+document.getElementById("brand").addEventListener("click",() => renderHome());
+document.getElementById("guide-open").addEventListener("click",() => guide.showModal());
+document.getElementById("guide-close").addEventListener("click",() => guide.close());
+guide.addEventListener("click",event => {
+  if (event.target !== guide) return;
+  const bounds = guide.getBoundingClientRect();
+  if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) guide.close();
+});
+renderHome(false);
+
+})();</script>
+</body>
+</html>
